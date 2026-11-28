@@ -1,0 +1,54 @@
+<div class="search-container">
+
+  <h1>Rechercher les horaires de prière</h1>
+
+  <p>Entrez une ville pour consulter ses horaires de prière.</p>
+
+  <div class="search-form">
+
+    <input
+      type="text"
+      [(ngModel)]="city"
+      placeholder="Exemple : Sfax"
+    >
+
+
+    <button
+      (click)="searchByCity()"
+      [disabled]="loading">
+
+      {{ loading ? 'Recherche...' : 'Rechercher' }}
+
+    </button>
+
+  </div>
+
+  <!-- Message d'erreur -->
+  <p class="error" *ngIf="errorMessage">
+    {{ errorMessage }}
+  </p>
+
+  <!-- Résultats -->
+  <div *ngIf="prayers.length > 0" class="results">
+
+    <h2>Horaires de prière : {{ city }}</h2>
+
+    <div class="dates">
+      <p>Date grégorienne : {{ Date }}</p>
+    </div>
+
+    <div class="prayer-list">
+
+      <div class="prayer-item" *ngFor="let prayer of prayers">
+
+        <span>{{ prayer.name }}</span>
+
+        <span>{{ prayer.time }}</span>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

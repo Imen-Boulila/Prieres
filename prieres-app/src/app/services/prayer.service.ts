@@ -22,4 +22,15 @@ export class PrayerService {
     });
 
   }
+  getPrayerTimesByCity(city: string) {
+
+    return this.http.get<any>(
+      'https://api.aladhan.com/v1/timingsByCity',
+      { params:{
+        city: city,
+        country: 'Tunisia',
+        method:3} 
+      }
+    );
+  }
 }

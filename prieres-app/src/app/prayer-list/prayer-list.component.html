@@ -1,4 +1,5 @@
-<h2>Horaires de prière</h2>
+<app-date-info></app-date-info>
+<h2>Horaires de prière selon la position actuelle</h2>
 
 @if (prayers.length > 0) {
 
@@ -17,6 +18,9 @@
 
   <div>
     <h2>Prochaine prière</h2>
+    <p class="countdown">
+      {{ countdown }}
+    </p>
 
     <h3>{{ nextPrayer.name }}</h3>
 
@@ -29,3 +33,7 @@
   </div>
 
 }
+<button routerLink="/recherche" class="search-button">
+  <i class="fa fa-search"></i>
+  Rechercher par ville
+</button>
