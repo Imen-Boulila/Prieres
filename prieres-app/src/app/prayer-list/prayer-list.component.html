@@ -1,0 +1,15 @@
+<h2>Horaires de prière</h2>
+
+@if (prayers.length > 0) {
+
+  @for (prayer of prayers; track prayer.name) {
+
+    <app-prayer-card [prayer]="prayer"></app-prayer-card>
+
+  }
+
+} @else {
+
+  <p>Chargement des horaires...</p>
+
+}
