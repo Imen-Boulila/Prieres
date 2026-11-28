@@ -12,6 +12,8 @@ export class PrayerListComponent implements OnInit {
 
   // Tableau contenant les cinq prières
   prayers: any[] = [];
+  nextPrayer: any = null;
+  nextPrayerTomorrow: boolean = false;
 
   // Injection du service
   constructor(private prayerService: PrayerService) { }
@@ -44,6 +46,7 @@ export class PrayerListComponent implements OnInit {
             { name: 'Maghrib', time: timings.Maghrib },
             { name: 'Isha', time: timings.Isha }
           ];
+           this.calculateNextPrayer();
 
         },
 
@@ -55,5 +58,40 @@ export class PrayerListComponent implements OnInit {
         }
 
       });
+  }
+  // Déterminer la prochaine prière
+  calculateNextPrayer(): void {
+
+    const now = new Date();
+
+    // Heure actuelle en minutes
+    const currentMinutes =
+      now.getHours() * 60 +
+      now.getMinutes() +
+      now.getSeconds() / 60;
+
+    // Chercher la première prière qui n'est pas encore passée
+    this.nextPrayer = this.prayers.find((prayer) => {
+
+      const [hours, minutes] = prayer.time.substring(0, 5).split(':').map(Number);
+
+      const prayerMinutes = hours * 60 + minutes;
+
+      return prayerMinutes > currentMinutes;
+
+    });
+
+    // Si toutes les prières sont passées, la prochaine sera Fajr demain
+    if (!this.nextPrayer) {
+
+      this.nextPrayer = this.prayers[0];
+      this.nextPrayerTomorrow = true;
+
+    } else {
+
+      this.nextPrayerTomorrow = false;
+
+    }
+
   }
 }

@@ -13,3 +13,19 @@
   <p>Chargement des horaires...</p>
 
 }
+@if (nextPrayer !== null) {
+
+  <div>
+    <h2>Prochaine prière</h2>
+
+    <h3>{{ nextPrayer.name }}</h3>
+
+    <p>Heure : {{ nextPrayer.time }}</p>
+
+    @if (nextPrayerTomorrow) {
+      <p>Cette prière aura lieu demain.</p>
+    }
+
+  </div>
+
+}
