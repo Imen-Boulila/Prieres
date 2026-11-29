@@ -1,0 +1,12 @@
+.date {
+  margin: 0 0 24px;
+  text-align: center;
+  font-size: 0.95rem;
+  color: var(--muted);
+  letter-spacing: 1px;
+}
+.hijri {
+  margin-top: -16px;
+  color: var(--gold);
+  font-weight: 500;
+}

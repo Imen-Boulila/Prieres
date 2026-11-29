@@ -9,4 +9,9 @@ import { DatePipe } from '@angular/common';
 })
 export class DateInfoComponent {
     dateActuelle: Date = new Date();
+    dateHijri: string = new Intl.DateTimeFormat('fr-FR-u-ca-islamic-umalqura', {
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric'
+    }).format(new Date());
 }

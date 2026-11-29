@@ -1,1 +1,23 @@
 /* You can add global styles to this file, and also import other style files */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Amiri:wght@700&display=swap');
+
+:root {
+  --green-900: #0f3d2e;
+  --green-700: #1b5e46;
+  --green-100: #e8f3ee;
+  --gold: #c9a227;
+  --bg: #f6f4ee;
+  --text: #22302b;
+  --muted: #6b7a74;
+  --radius: 16px;
+  --shadow: 0 8px 24px rgba(15, 61, 46, 0.1);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}

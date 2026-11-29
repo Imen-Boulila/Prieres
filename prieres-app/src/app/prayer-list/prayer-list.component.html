@@ -1,39 +1,36 @@
-<app-date-info></app-date-info>
-<h2>Horaires de prière selon la position actuelle</h2>
+<div class="page">
 
-@if (prayers.length > 0) {
+  <app-date-info></app-date-info>
 
-  @for (prayer of prayers; track prayer.name) {
-
-    <app-prayer-card [prayer]="prayer"></app-prayer-card>
-
+  @if (nextPrayer !== null) {
+    <section class="next-prayer">
+      <h2>Prochaine prière</h2>
+      <h3>{{ nextPrayer.name }}</h3>
+      <p class="countdown">{{ countdown }}</p>
+      <p>Heure : {{ nextPrayer.time }}</p>
+      @if (nextPrayerTomorrow) {
+        <p class="tomorrow">Cette prière aura lieu demain.</p>
+      }
+    </section>
   }
 
-} @else {
+  <h2 class="section-title">Horaires de prière</h2>
 
-  <p>Chargement des horaires...</p>
+  @if (prayers.length > 0) {
+    <div class="prayers">
+      @for (prayer of prayers; track prayer.name) {
+        <app-prayer-card [prayer]="prayer"></app-prayer-card>
+      }
+    </div>
+  } @else {
+    <p class="loading">Chargement des horaires...</p>
+  }
 
-}
-@if (nextPrayer !== null) {
+  
 
-  <div>
-    <h2>Prochaine prière</h2>
-    <p class="countdown">
-      {{ countdown }}
-    </p>
+  <button routerLink="/recherche" class="search-button">
+    <i class="fa fa-search"></i>
+    Rechercher par ville
+  </button>
 
-    <h3>{{ nextPrayer.name }}</h3>
-
-    <p>Heure : {{ nextPrayer.time }}</p>
-
-    @if (nextPrayerTomorrow) {
-      <p>Cette prière aura lieu demain.</p>
-    }
-
-  </div>
-
-}
-<button routerLink="/recherche" class="search-button">
-  <i class="fa fa-search"></i>
-  Rechercher par ville
-</button>
+</div>

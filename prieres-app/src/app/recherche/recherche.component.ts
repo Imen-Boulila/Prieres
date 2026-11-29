@@ -12,7 +12,7 @@ import { PrayerService } from '../services/prayer.service';
 })
 export class RechercheComponent {
   city: string = '';
-
+  hijriDate: string = ''; 
   // Tableau des prières
   prayers: any[] = [];
 
@@ -57,6 +57,8 @@ export class RechercheComponent {
 
           // Récupérer les dates
           this.Date = response.data.date.gregorian.date;
+          const hijri = response.data.date.hijri;
+          this.hijriDate = `${hijri.day} ${hijri.month.en} ${hijri.year} H`;
 
         } else {
 
